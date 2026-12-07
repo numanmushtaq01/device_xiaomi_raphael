@@ -20,31 +20,27 @@ $(call inherit-product, $(SRC_TARGET_DIR)/product/product_launched_with_p.mk)
 # Inherit from those products. Most specific first.
 $(call inherit-product, device/xiaomi/raphael/device.mk)
 
-# Inherit some common PIXELOS stuff.
-$(call inherit-product, vendor/lineage/config/common_full_phone.mk)
-
-# Inherit keys only if they are not included before.
-ifndef ANDROID_PRIV_KEYS_MK_INCLUDED
-$(call inherit-product, vendor/lineage-priv/keys/keys.mk)
-endif
+# Inherit some common clover stuff.
+$(call inherit-product, vendor/clover/config/common_full_phone.mk)
 
 # Bootanimation Resolution
 TARGET_BOOT_ANIMATION_RES := 1080
 TARGET_SCREEN_HEIGHT := 2340
 TARGET_SCREEN_WIDTH := 1080
 
-# Charging Animation
-TARGET_INCLUDE_PIXEL_CHARGER := true
-# Disable/Enable Blur Support, default is false
-TARGET_ENABLE_BLUR := true
-# Quick Tap Feature
-TARGET_SUPPORTS_QUICK_TAP := true
 # Flags
+TARGET_INCLUDE_PIXEL_CHARGER := true
+TARGET_ENABLE_BLUR := true
 TARGET_HAS_UDFPS := true
 EXTRA_UDFPS_ANIMATIONS := true
 
+# Clover
+CLOVER_BUILDTYPE := OFFICIAL
+CLOVER_MAINTAINER := NumaanMushtaq
+WITH_GMS := true
+
 # Device identifier. This must come after all inclusions.
-PRODUCT_NAME := lineage_raphael
+PRODUCT_NAME := clover_raphael
 PRODUCT_DEVICE := raphael
 PRODUCT_BRAND := Xiaomi
 PRODUCT_MODEL := MI 9T Pro
